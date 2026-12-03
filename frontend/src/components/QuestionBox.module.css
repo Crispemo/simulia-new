@@ -47,6 +47,10 @@ height: auto;
   align-items: center;
   gap: 10px;
   margin-top: 8px;
+  flex-shrink: 0;
+  /* Siempre por encima de las opciones (que llevan position: relative) */
+  position: relative;
+  z-index: 5;
 }
 
 .navBtn {
@@ -177,6 +181,9 @@ height: auto;
   gap: 20px;
   margin-bottom: 20px;
   flex-grow: 1;
+  /* No encoger: si se encoge dentro del .questionBox (max-height 60vh), las
+     opciones se desbordan encima de las flechas anterior/siguiente y las tapan */
+  flex-shrink: 0;
   overflow: visible;
   min-height: 0;
 }
