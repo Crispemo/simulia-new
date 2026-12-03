@@ -1147,7 +1147,9 @@ app.post('/random-questions', async (req, res) => {
           answer: q.answer || '',
           subject: q.subject || 'General',
           long_answer: q.long_answer || '', // Incluir long_answer si existe
-          image: q.image || null
+          image: q.image || null,
+          // Fuente del protocolo (columna "doc"); vacía si la pregunta no la tiene
+          doc: typeof q.doc === 'string' ? q.doc.trim() : ''
         }));
         
         console.log(`Enviando ${processedQuestions.length} preguntas de protocolos procesadas`);

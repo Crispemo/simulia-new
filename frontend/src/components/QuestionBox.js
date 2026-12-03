@@ -258,7 +258,9 @@ const QuestionBox = ({
         </div>
 
         <h3 className={styles.questionText}>
-          {currentQuestionData.exam_name ? `(${currentQuestionData.exam_name}) ` : ''}
+          {currentQuestionData.exam_name
+            ? `(${currentQuestionData.exam_name}) `
+            : (currentQuestionData.doc ? `(${currentQuestionData.doc}) ` : '')}
           {currentQuestionData.question || 'Pregunta no disponible'}
         </h3>
 
